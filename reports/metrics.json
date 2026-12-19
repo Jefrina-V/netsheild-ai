@@ -1,0 +1,26 @@
+[
+  {
+    "dataset": "CICIDS2017",
+    "algorithm": "XGBoost",
+    "samples": 72763,
+    "train": 58210,
+    "test": 14553,
+    "accuracy": 0.9974,
+    "precision": 0.9974,
+    "recall": 0.9974,
+    "f1": 0.9974,
+    "seconds": 14
+  },
+  {
+    "dataset": "UNSW-NB15",
+    "algorithm": "XGBoost",
+    "samples": 117031,
+    "train": 93624,
+    "test": 23407,
+    "accuracy": 0.7778,
+    "precision": 0.8089,
+    "recall": 0.7778,
+    "f1": 0.7739,
+    "seconds": 8
+  }
+]

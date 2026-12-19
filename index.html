@@ -1,0 +1,115 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>NetShield AI</title>
+<style>
+*{box-sizing:border-box;margin:0}body{font:13px "Segoe UI",system-ui,sans-serif;color:#eaf1ff;background:#040a22;min-height:100vh}
+button,input,select{font:inherit;color:inherit;background:#0e1b47;border:1px solid #223a7c;border-radius:8px;padding:9px 13px}button{cursor:pointer}
+.pri{background:#0b63ff;border-color:#0b63ff;font-weight:600}.mut{color:#93a6d4}h1{font-size:22px}h3{font-size:14px;margin-bottom:12px}
+svg{display:block}.ic{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+[hidden]{display:none!important}
+#login{min-height:100vh;display:grid;grid-template-columns:1fr 1fr}
+.hero{position:relative;overflow:hidden;display:flex;flex-direction:column;align-items:center;padding-top:14vh;background:radial-gradient(circle at 50% 28%,#0d3a9e,#050d2e 55%)}
+.hero::after{content:"";position:absolute;width:150%;aspect-ratio:1;top:68%;border-radius:50%;background:radial-gradient(#4db4ff 1px,transparent 2px) 0 0/16px 16px,radial-gradient(circle at 50% 0,#0b55d8,#04102f 45%);box-shadow:0 -4px 40px #1e8bff}
+.shield{width:130px;height:140px;fill:#0a2a78;stroke:#3aa8ff;stroke-width:1.2;filter:drop-shadow(0 0 14px #1e8bff)}
+#form{align-self:center;justify-self:center;width:min(340px,90%);display:grid;gap:14px}
+.brand{font-size:17px;font-weight:700;display:flex;gap:8px;align-items:center}.brand b,.hero b{color:#2f9bff}
+#app{display:grid;grid-template-columns:215px 1fr;min-height:100vh}
+nav{background:#061030;border-right:1px solid #14265e;padding:18px 10px;display:flex;flex-direction:column;gap:6px}
+nav .brand{margin:0 8px 18px}nav button{display:flex;gap:12px;align-items:center;border:0;background:none;text-align:left}
+nav button.on{background:linear-gradient(90deg,#1550d8,#10307e)}
+.badge{margin-left:auto;background:#ff2f55;border-radius:9px;padding:0 6px;font-size:11px}
+.secure{margin-top:auto;border:1px solid #17506a;border-radius:10px;padding:12px;color:#22e3a0}
+main{padding:16px 22px;min-width:0}
+.top{display:flex;gap:14px;align-items:center;justify-content:flex-end;margin-bottom:16px}.top input{margin-right:auto;width:min(320px,45%);border-radius:20px}
+.av{width:32px;height:32px;border-radius:50%;background:#1767ff;display:grid;place-items:center;font-weight:700;flex:none}
+.head{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;gap:10px}
+.card{background:linear-gradient(160deg,#0b1845,#081134);border:1px solid #1b2f6e;border-radius:12px;padding:15px;min-width:0;overflow-x:auto}
+.row{display:grid;gap:12px;margin-bottom:12px}
+.c4{grid-template-columns:repeat(auto-fit,minmax(190px,1fr))}.c2{grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}.dash{grid-template-columns:2fr 1fr 1fr}
+.stat{display:grid;grid-template-columns:auto 1fr 80px;gap:12px;align-items:center;border-color:var(--c)}
+.dot{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;color:var(--c);background:color-mix(in srgb,var(--c) 20%,transparent)}
+.big{font-size:24px;font-weight:700}
+.donut{width:130px;height:130px;border-radius:50%;display:grid;place-items:center;margin:8px auto;font-size:24px;font-weight:700}
+.donut span{width:104px;height:104px;border-radius:50%;background:#0a1540;display:grid;place-items:center}
+.item{display:flex;gap:10px;align-items:center;padding:10px 0;border-bottom:1px solid #17285e}
+table{width:100%;border-collapse:collapse}td,th{text-align:left;padding:10px;border-bottom:1px solid #17285e}
+.tag{padding:3px 11px;border-radius:7px;font-size:12px}.Critical{background:#d11747}.High{background:#e0701b}.Medium{background:#c48d00}.Low{background:#1563d6}.Open{background:#57301c}.Investigating{background:#4a3a14}.Resolved{background:#0f4a37}
+.bar{height:6px;border-radius:4px;background:linear-gradient(90deg,#3b4dff,#22d3ee);margin:5px 0 11px}
+.mid{text-align:center;display:grid;justify-items:center;gap:10px;align-content:center}
+dialog{background:#0b1845;color:inherit;border:1px solid #2b4aa0;border-radius:12px;padding:22px;width:min(420px,92vw)}dialog::backdrop{background:#000a}
+@media(max-width:900px){#login,#app,.dash{grid-template-columns:1fr}.hero{display:none}nav{flex-direction:row;overflow-x:auto}.secure,nav .brand{display:none}}
+#fab{position:fixed;right:20px;bottom:20px;border-radius:30px}
+#chat{position:fixed;right:20px;bottom:74px;width:min(390px,92vw);height:min(520px,75vh);display:flex;flex-direction:column;gap:10px;background:#0b1845;border:1px solid #2b4aa0;border-radius:14px;padding:14px;z-index:20}
+#log{flex:1;overflow-y:auto}#log p{white-space:pre-wrap;background:#101f52;padding:9px 12px;border-radius:10px;margin-bottom:8px}#log p.u{background:#0b63ff;margin-left:40px}
+#cform{display:flex;gap:8px}#cq{flex:1;min-width:0}
+</style></head><body>
+<div id="login"><div class="hero"><svg class="shield" viewBox="0 0 24 26"><path d="M12 1l10 4v7c0 7-5 11-10 13C7 23 2 19 2 12V5z"/><path d="M8 12h8v6H8zM9.5 12V9.5a2.5 2.5 0 015 0V12" fill="none"/></svg><h1 style="font-size:30px">NetShield <b>AI</b></h1><p>Smarter Security. Safer Network.</p></div>
+<form id="form"><h1 id="ftitle">Welcome Back 👋</h1><p class="mut" id="fsub">Sign in to monitor and protect your network</p>
+<input id="email" type="email" placeholder="Email Address" required><input id="pw" type="password" placeholder="Password" required>
+<input id="pw2" type="password" placeholder="Confirm Password" hidden><label><input type="checkbox" onchange="pw.type=pw2.type=this.checked?'text':'password'"> Show password</label>
+<button class="pri" id="go">Sign In</button><p id="err" role="alert"></p><p class="mut"><span id="ask">Don’t have an account?</span> <button type="button" id="swap">Sign Up</button></p></form></div>
+<div id="app" hidden><nav></nav><main><div class="top"><input id="search" placeholder="Search threats, IPs, or events..."><span id="online"></span><span id="bell"></span><div class="av" id="me"></div></div><div id="view"></div></main>
+<button id="fab" class="pri" onclick="chat.hidden=!chat.hidden">💬 Ask AI</button>
+<div id="chat" hidden><h3>NetShield Assistant</h3><div id="log"><p>Ask why a threat occurred, what type it is or how to solve it. Example: “explain alert 5”.</p></div>
+<form id="cform"><input id="cq" placeholder="Type your question" maxlength="500" required><button class="pri">Send</button></form></div></div>
+<dialog id="dlg"></dialog>
+<script>
+const $=id=>document.getElementById(id),esc=s=>String(s).replace(/[&<>"']/g,c=>`&#${c.charCodeAt(0)};`);
+const size=b=>b>=1e12?(b/1e12).toFixed(2)+' TB':b>=1e9?(b/1e9).toFixed(2)+' GB':b>=1e6?(b/1e6).toFixed(2)+' MB':(b/1e3).toFixed(1)+' KB';
+const P={Dashboard:'M3 11l9-8 9 8M5 10v10h14V10','Live Traffic':'M3 12h4l3-8 4 16 3-8h4','Anomaly Detection':'M11 4a7 7 0 100 14 7 7 0 000-14M16 16l5 5','Intrusion Prediction':'M12 3l8 3v6c0 5-4 8-8 9-4-1-8-4-8-9V6zM12 8v5M12 16v.1','Threat Alerts':'M6 17V11a6 6 0 0112 0v6l2 2H4zM10 21h4','Threat Intelligence':'M12 3a9 9 0 100 18 9 9 0 000-18M3 12h18M12 3c4 5 4 13 0 18-4-5-4-13 0-18',Analytics:'M5 20v-7M12 20V4M19 20V9','Team & Access':'M9 11a4 4 0 100-8 4 4 0 000 8M2 21c0-7 14-7 14 0M17 4a4 4 0 010 7M18 15c3 1 4 3 4 6',Settings:'M12 9a3 3 0 100 6 3 3 0 000-6M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2'};
+const icon=n=>`<svg class="ic" viewBox="0 0 24 24"><path d="${P[n]}"/></svg>`;
+const SUB={Dashboard:'Real-time network monitoring and threat analysis.','Live Traffic':'Monitor real-time network activity.','Anomaly Detection':'Detect unusual patterns in network behavior.','Intrusion Prediction':'Estimate the likelihood of attacks from recent alerts.','Threat Alerts':'View and manage security alerts.','Threat Intelligence':'Explore the sources and types of threats seen on your network.',Analytics:'Insights for better security decisions.','Team & Access':'Manage your team and permissions.',Settings:'Your profile and system status.'};
+let token,me,S,page='Dashboard',span=120,filter='All',tab=0;
+async function api(path,method='GET',body){const r=await fetch('/api/'+path,{method,headers:{'Content-Type':'application/json',Authorization:'Bearer '+token},body:body&&JSON.stringify(body)});const d=await r.json().catch(()=>({}));if(!r.ok)throw Error(typeof d.detail==='string'?d.detail:'Request failed');return d}
+let signing=false;
+function mode(up){signing=up;$('pw2').hidden=!up;$('pw2').required=up;$('pw2').value='';$('pw').minLength=up?8:0;$('err').textContent='';
+$('ftitle').textContent=up?'Create Account':'Welcome Back 👋';$('fsub').textContent=up?'New accounts have view-only access':'Sign in to monitor and protect your network';
+$('go').textContent=up?'Sign Up':'Sign In';$('swap').textContent=up?'Sign In':'Sign Up';$('ask').textContent=up?'Already have an account?':'Don’t have an account?'}
+$('swap').onclick=()=>mode(!signing);
+$('form').onsubmit=async e=>{e.preventDefault();try{if(signing){if($('pw').value!==$('pw2').value)throw Error('Passwords do not match');await api('signup','POST',{email:$('email').value,password:$('pw').value});mode(false);$('err').textContent='Account created. Sign in now.';return}me=await api('login','POST',{email:$('email').value,password:$('pw').value});token=me.token;$('login').hidden=true;$('app').hidden=false;$('me').textContent=me.email.slice(0,2).toUpperCase();await tick();setInterval(tick,3000)}catch(x){$('err').textContent=x.message}};
+async function tick(){try{S=await api('state');if(!M.length)api('metrics').then(d=>M=d).catch(()=>{});const a=document.activeElement;if(page!=='Team & Access'&&!($('view').contains(a)&&a.tagName==='SELECT'))render();else chrome()}catch(x){$('online').textContent='● Offline'}}
+const go=p=>{page=p;tab=0;render()};
+$('search').oninput=()=>{if(page!=='Threat Alerts')page='Threat Alerts';render()};
+function chrome(){const open=S.alerts.filter(a=>a.status==='Open').length,pages=Object.keys(P).filter(p=>p!=='Team & Access'||me.role==='admin');
+document.querySelector('nav').innerHTML=`<div class="brand">🛡️ NetShield <b>AI</b></div>`+pages.map(p=>`<button class="${p===page?'on':''}" onclick="go('${p}')">${icon(p)}${p}${p==='Threat Alerts'&&open?`<span class="badge">${open}</span>`:''}</button>`).join('')+`<div class="secure">Security Status<br>${S.capturing?'● Monitoring active':'● Capture stopped'}</div>`;
+$('online').innerHTML=S.capturing?'<span style="color:#22e3a0">● Online</span>':'● Offline';$('bell').textContent='🔔 '+open}
+function wave(key,color,max,pts,h){const xy=pts.map((p,i)=>[i*600/Math.max(1,pts.length-1),h-4-p[key]/max*(h-12)]);let d='M'+(xy[0]||[0,h]);for(let i=1;i<xy.length;i++){const[a,b]=xy[i-1],[c,e]=xy[i],m=(a+c)/2;d+=`C${m},${b} ${m},${e} ${c},${e}`}
+return `<path d="${d}L600,${h}L0,${h}Z" fill="${color}" opacity=".18"/><path d="${d}" fill="none" stroke="${color}" stroke-width="2" vector-effect="non-scaling-stroke"/>`}
+const plot=(inner,h,w='100%')=>`<svg viewBox="0 0 600 ${h}" preserveAspectRatio="none" width="${w}" height="${w==='100%'?h:36}">${inner}</svg>`;
+function traffic(title){const s=S.series.slice(-span),m=Math.max(1,...s.flatMap(p=>[p.in,p.out]));return `<div class="card"><h3>${title} &nbsp;<span style="color:#2f9bff">● Inbound</span> <span style="color:#19e0c8">● Outbound</span></h3><small class="mut">${size(m)} peak per 5 s</small>${plot(wave('in','#2f9bff',m,s,200)+wave('out','#19e0c8',m,s,200),200)}<div class="head mut"><span>${s[0]?.t||''}</span><span>${s.at(-1)?.t||'Collecting data'}</span></div></div>`}
+function stat(label,value,color,ic){const s=S.series.map(p=>({v:p.in+p.out}));return `<div class="card stat" style="--c:${color}"><div class="dot">${icon(ic)}</div><div>${label}<div class="big">${value}</div></div>${label==='Total Traffic'?plot(wave('v',color,Math.max(1,...s.map(p=>p.v)),s,60),60,80):''}</div>`}
+const level=r=>r>=70?['High Risk','Critical']:r>=35?['Elevated','High']:['Low Risk','Resolved'];
+const ago=t=>{const m=Math.floor((Date.now()/1000-t)/60);return m<1?'just now':m<60?m+' min ago':Math.floor(m/60)+' h ago'};
+const items=l=>l.map(a=>`<div class="item" onclick="view(${a.id})"><span class="tag ${a.severity}">!</span><div>${a.type} (${esc(a.source)})<div class="mut">${ago(a.ts)}</div></div></div>`).join('')||'<p class="mut">Nothing detected yet.</p>';
+const bars=(t,l,total,f=v=>(v/total*100).toFixed(1)+'%')=>`<div class="card"><h3>${t}</h3>${l.map(([n,v])=>`<div class="head" style="margin:0"><span>${esc(n)}</span><span>${f(v)}</span></div><div class="bar" style="width:${v/total*100}%"></div>`).join('')||'<p class="mut">No data yet.</p>'}</div>`;
+const KIND={'SYN flood (DoS)':'Denial of Service (DoS)','Traffic flood':'Denial of Service (DoS)','Port scan':'Reconnaissance','Large outbound transfer':'Possible data theft','Sensitive port probing':'Unauthorised access attempt','Behaviour anomaly':'Unclassified (unusual traffic)'};
+const table=l=>`<div class="card"><table><tr><th>Time</th><th>Severity</th><th>Description</th><th>Attack Type</th><th>Status</th><th>Action</th></tr>${l.map(a=>`<tr><td>${new Date(a.ts*1000).toLocaleTimeString()}</td><td><span class="tag ${a.severity}">${a.severity}</span></td><td>${a.type} from ${esc(a.source)}${a.detail.startsWith('[SIMULATED]')?' (test)':''}</td><td>${KIND[a.type]}</td><td><span class="tag ${a.status}">${a.status}</span></td><td><button onclick="view(${a.id})">View</button></td></tr>`).join('')||'<tr><td colspan="6">No matching alerts.</td></tr>'}</table></div>`;
+function view(id){const a=S.alerts.find(x=>x.id===id);$('dlg').innerHTML=`<h3>${a.type}</h3><p>Attack type: <b>${KIND[a.type]}</b></p><p>${esc(a.source)}: ${esc(a.detail)}</p><br>${me.role==='viewer'?a.status:['Open','Investigating','Resolved'].map(s=>`<button class="${s===a.status?'pri':''}" onclick="setStatus(${id},'${s}')">${s}</button> `).join('')}<br><br><button class="pri" onclick="dlg.close();ask('Why did this happen, what type of threat is it and how do I solve it?',${id})">Ask AI about this</button><br><br><form method="dialog"><button>Close</button></form>`;$('dlg').showModal()}
+async function setStatus(id,status){await api('alerts/'+id,'PATCH',{status});$('dlg').close();tick()}
+function suggest(){const t={'Port scan':'Block the source at your firewall and close unused ports.','SYN flood (DoS)':'Enable SYN cookies and rate-limit the source.','Traffic flood':'Rate-limit or block the source and tell your provider.','Large outbound transfer':'Confirm the transfer was expected; if not, isolate the machine.','Sensitive port probing':'Do not expose ports 23, 445 or 3389 to untrusted networks.'};$('dlg').innerHTML=`<h3>Suggestions</h3><p>${t[S.likely]||'Keep systems patched and keep watching the alerts.'}</p><br><form method="dialog"><button>Close</button></form>`;$('dlg').showModal()}
+function csv(){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['time,severity,type,source,status\n'+S.alerts.map(x=>[new Date(x.ts*1000).toISOString(),x.severity,x.type,x.source,x.status].join()).join('\n')]));a.download='netshield-report.csv';a.click()}
+const pc=v=>(v*100).toFixed(2)+'%';
+function modelCard(){return `<div class="card"><h3>Attack classifier performance (from offline training)</h3>`+(M.length?`<table><tr><th>Dataset</th><th>Algorithm</th><th>Samples</th><th>Accuracy</th><th>Precision</th><th>Recall</th><th>F1-score</th></tr>${M.map(m=>`<tr><td>${esc(m.dataset)}</td><td>${esc(m.algorithm)}</td><td>${m.samples}</td><td>${pc(m.accuracy)}</td><td>${pc(m.precision)}</td><td>${pc(m.recall)}</td><td>${pc(m.f1)}</td></tr>`).join('')}</table><p class="mut">Measured on a held-out 20% test split. Precision, recall and F1 are weighted averages.</p>`:'<p class="mut">No results yet. Run python train.py first.</p>')+`</div>`}
+function render(){chrome();const t=S.totals,A=S.alerts,an=A.filter(a=>a.type==='Behaviour anomaly'),n=A.length||1,count=k=>A.filter(a=>k.includes(a.severity)).length;
+const range=`<select onchange="span=+this.value;this.blur();render()">${[[12,'Last 1 min'],[60,'Last 5 min'],[120,'Last 10 min']].map(([v,l])=>`<option value="${v}" ${v===span?'selected':''}>${l}</option>`).join('')}</select>`;
+const types=Object.entries(A.reduce((o,a)=>(o[a.type]=(o[a.type]||0)+1,o),{})),tabs=l=>`<p style="margin-bottom:12px">${l.map((x,i)=>`<button class="${i===tab?'pri':''}" onclick="tab=${i};render()">${x}</button> `).join('')}</p>`;
+let side='',body='';
+if(page==='Dashboard'){side=range;const h=count(['Critical','High'])/n*100,m=count(['Medium'])/n*100,l=count(['Low'])/n*100;
+body=`<div class="row c4">${stat('Total Traffic',size(t.bytes),'#1e9bff','Threat Intelligence')}${stat('Threats Detected',A.length,'#ff3d5e','Intrusion Prediction')}${stat('Anomalies',an.length,'#a35cff','Live Traffic')}${stat('Risk Score',S.risk+' / 100','#ffa629','Analytics')}</div><div class="row dash">${traffic('Network Traffic Overview')}<div class="card"><h3>Threat Risk Level</h3><div class="donut" style="background:conic-gradient(#ffa629 ${S.risk}%,#1767ff 0)"><span>${S.risk}%</span></div><p>🔴 High ${h.toFixed(0)}%</p><p>🟠 Medium ${m.toFixed(0)}%</p><p>🔵 Low ${l.toFixed(0)}%</p></div><div class="card"><div class="head"><h3>Recent Alerts</h3><button onclick="go('Threat Alerts')">View All</button></div>${items(A.slice(0,3))}</div></div>`}
+if(page==='Live Traffic'){side=range;body=`<div class="row">${traffic('Traffic Flow')}</div><div class="row c2">${bars('Top Protocols',S.protocols,t.packets||1)}${bars('Top IP Addresses',S.talkers,t.bytes||1)}</div>`}
+if(page==='Anomaly Detection'){side='<button class="pri" onclick="tick()">Refresh Analysis</button>';body=`<div class="row c2"><div class="card mid"><div style="font-size:64px">🧠</div><h3>Analysis Status</h3><p style="color:#22e3a0">${S.model}</p><p>${t.packets} packets analysed</p></div><div class="card"><h3>Detected Anomalies <span class="badge">${an.length}</span></h3>${items(an.slice(0,6))}</div></div>${modelCard()}`}
+if(page==='Intrusion Prediction')body=`<div class="row c2"><div class="card mid"><div style="font-size:70px">🛡️</div><h3>Attack Probability (estimate)</h3><div class="big">${S.risk}%</div><span class="tag ${level(S.risk)[1]}">${level(S.risk)[0]}</span></div><div class="card"><h3>Prediction Details</h3><div class="item">Possible Attack Type<br>${S.likely}</div><div class="item">Risk Score<br>${S.risk} / 100</div><br><button class="pri" onclick="suggest()">View Suggestions</button></div></div>`;
+if(page==='Threat Alerts'){const q=$('search').value.toLowerCase();side=`<select onchange="filter=this.value;this.blur();render()">${['All','Critical','High','Medium','Low'].map(s=>`<option ${s===filter?'selected':''}>${s}</option>`).join('')}</select>`;body=(me.role==='admin'?'<p style="margin-bottom:12px"><button class="pri" onclick="drill()">Run Test Attacks</button></p>':'')+table(A.filter(a=>(filter==='All'||a.severity===filter)&&(a.type+a.source+a.detail).toLowerCase().includes(q)))}
+if(page==='Threat Intelligence'){const src=Object.entries(A.reduce((o,a)=>(o[a.source]=(o[a.source]||0)+1,o),{})).sort((a,b)=>b[1]-a[1]).slice(0,6);body=`<div class="row c2">${bars('Top Threat Sources',src,n,v=>v+' alerts')}${bars('Attack Types',types,n)}</div>`}
+if(page==='Analytics'){const s=S.series.slice(-30),m=Math.max(1,...s.map(p=>p.in+p.out));body=tabs(['Traffic Analytics','Threat Trends','Reports'])+(tab===0?`<div class="card">${plot(s.map((p,i)=>`<rect x="${i*20+4}" width="11" y="${200-(p.in+p.out)/m*190}" height="${(p.in+p.out)/m*190}" rx="2" fill="#1d6dff"/>`).join(''),200)}</div>`:tab===1?bars('Alerts by type',types,n,v=>v):`<div class="card"><h3>Alert report</h3><button class="pri" onclick="csv()">Download CSV</button></div>`)+`<br><div class="row c4">${stat('Alerts',A.length,'#ff3d5e','Threat Alerts')}${stat('Resolved',A.filter(a=>a.status==='Resolved').length,'#22e3a0','Dashboard')}${stat('Packets',t.packets,'#1e9bff','Analytics')}</div>`}
+if(page==='Settings')body=`<div class="card"><h3>Profile Information</h3><div class="item"><div class="av">${$('me').textContent}</div><div>${esc(me.email)}<div class="mut">${me.role}</div></div></div><div class="item">Capture adapter: ${esc(S.iface)}</div><div class="item">Detection model: ${S.model}</div><br><button onclick="location.reload()">Sign out</button></div>`;
+if(page==='Team & Access'){side='<button class="pri" onclick="addForm()">+ Add Member</button>';body='<div id="team"></div>'}
+$('view').innerHTML=`<div class="head"><div><h1>${page}</h1><p class="mut">${SUB[page]}</p></div>${side}</div>${body}`;if(page==='Team & Access')team()}
+async function team(){const d=await api('team');$('team').innerHTML=`<div class="card">${d.users.map(u=>`<div class="item"><div class="av">${esc(u[0].slice(0,2).toUpperCase())}</div><div>${esc(u[0])}<div class="mut">${u[1]}</div></div></div>`).join('')}</div><br><div class="card"><h3>Audit log</h3><table>${d.audit.map(a=>`<tr><td>${new Date(a[0]*1000).toLocaleString()}</td><td>${esc(a[1])}</td><td>${esc(a[2])}</td></tr>`).join('')}</table></div>`}
+function addForm(){$('dlg').innerHTML=`<h3>Add Member</h3><form id="add"><input name="email" type="email" placeholder="Email" required> <input name="password" type="password" placeholder="Password (8+)" minlength="8" required> <select name="role"><option>analyst</option><option>viewer</option><option>admin</option></select> <button class="pri">Add</button> <button type="button" onclick="dlg.close()">Cancel</button></form><p id="msg"></p>`;$('dlg').showModal();$('add').onsubmit=async e=>{e.preventDefault();try{await api('team','POST',Object.fromEntries(new FormData(e.target)));$('dlg').close();team()}catch(x){$('msg').textContent=x.message}}}
+let M=[];let past=[],chatAlert=null,busy=false;
+function say(text,cls){const p=document.createElement('p');p.textContent=text;p.className=cls||'';$('log').append(p);$('log').scrollTop=1e9;return p}
+async function ask(q,id){if(busy)return;busy=true;if(id)chatAlert=id;$('chat').hidden=false;say(q,'u');const wait=say('Thinking…');
+try{const d=await api('chat','POST',{question:q,alert_id:chatAlert,history:past});wait.textContent=d.answer;past.push({role:'user',content:q},{role:'assistant',content:d.answer})}
+catch(x){wait.textContent=x.message}busy=false}
+$('cform').onsubmit=e=>{e.preventDefault();if(busy)return;const q=$('cq').value;$('cq').value='';ask(q)};
+async function drill(){await api('drill','POST');tick()}
+</script></body></html>

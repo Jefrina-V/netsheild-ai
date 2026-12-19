@@ -1,0 +1,7 @@
+datasets/
+models/
+netshield.db
+__pycache__/
+*.pyc
+*.pem
+.env

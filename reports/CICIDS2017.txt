@@ -1,0 +1,31 @@
+{
+  "dataset": "CICIDS2017",
+  "algorithm": "XGBoost",
+  "samples": 72763,
+  "train": 58210,
+  "test": 14553,
+  "accuracy": 0.9974,
+  "precision": 0.9974,
+  "recall": 0.9974,
+  "f1": 0.9974,
+  "seconds": 14
+}
+
+                            precision    recall  f1-score   support
+
+                    BENIGN       1.00      1.00      1.00      4000
+                       Bot       0.97      1.00      0.99        38
+                      DDoS       1.00      1.00      1.00      2580
+             DoS GoldenEye       1.00      1.00      1.00       209
+                  DoS Hulk       1.00      1.00      1.00      4000
+          DoS Slowhttptest       1.00      0.99      1.00       121
+             DoS slowloris       0.99      1.00      1.00       111
+               FTP-Patator       1.00      1.00      1.00       162
+                  PortScan       1.00      1.00      1.00      3168
+               SSH-Patator       1.00      1.00      1.00       120
+Web Attack ï-½ Brute Force       0.65      0.65      0.65        31
+        Web Attack ï-½ XSS       0.15      0.15      0.15        13
+
+                  accuracy                           1.00     14553
+                 macro avg       0.90      0.90      0.90     14553
+              weighted avg       1.00      1.00      1.00     14553
